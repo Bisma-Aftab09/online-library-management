@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Library Management</title>
+<style>
+  :root {
+    --paper: #efe5cf;
+    --card: #fbf6e8;
+    --ink: #2a2018;
+    --oxblood: #7b2d26;
+    --brass: #b3873a;
+    --forest: #2f4b3b;
+    --line: #d8c9a6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead { text-align: center; padding: 34px 20px 0; max-width: 960px; margin: 0 auto; }
+  .est { letter-spacing: 6px; font-size: 12px; text-transform: uppercase; color: var(--oxblood); }
+  .masthead h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: normal;
+    margin: 8px 0 14px;
+    letter-spacing: 1px;
+  }
+  .rule { border-top: 3px double var(--ink); margin: 0 auto; }
+  nav { display: flex; justify-content: center; gap: 8px; padding: 14px 0 0; }
+  nav a {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 9px 22px;
+    border: 1px solid var(--ink);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: var(--card);
+    transition: background 0.2s, color 0.2s;
+  }
+  nav a:hover { background: var(--oxblood); color: #fff; border-color: var(--oxblood); }
+
+  .sheet {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--ink);
+    padding: 0 0 20px;
+  }
+  section { padding: 54px 44px 10px; }
+  .label { font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--brass); }
+  h2 { font-weight: normal; font-size: 2.1rem; margin: 6px 0 14px; }
+
+  /* ---------- Home ---------- */
+  .lead { font-size: 1.25rem; max-width: 600px; }
+  .lead em { color: var(--oxblood); }
+  .shelf {
+    display: flex; align-items: flex-end; gap: 4px;
+    margin-top: 34px; padding: 0 12px;
+    border-bottom: 14px solid #5a3b22;
+    height: 150px;
+  }
+  .shelf span { display: block; width: 26px; border-radius: 3px 3px 0 0; box-shadow: inset -4px 0 rgba(0,0,0,0.18); }
+  .shelf .a { height: 110px; background: var(--oxblood); }
+  .shelf .b { height: 130px; background: var(--forest); width: 32px; }
+  .shelf .c { height: 95px;  background: var(--brass); width: 22px; }
+  .shelf .d { height: 120px; background: #2d3b57; }
+  .shelf .e { height: 140px; background: #8a5a3c; width: 30px; }
+  .shelf .f { height: 100px; background: #5d6b3a; width: 24px; }
+  .shelf .g { height: 125px; background: #a14b3b; }
+  .shelf .h { height: 90px;  background: #3b3b3b; width: 20px; }
+  .stats { display: flex; gap: 34px; margin-top: 26px; flex-wrap: wrap; }
+  .stats div strong { display: block; font-size: 1.9rem; color: var(--oxblood); line-height: 1.1; }
+  .stats div { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ---------- Catalogue ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 22px; }
+  .index-card {
+    position: relative;
+    background-color: #fffdf4;
+    background-image: repeating-linear-gradient(transparent 0, transparent 27px, #b9d3e6 27px, #b9d3e6 28px);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--oxblood);
+    padding: 16px 20px 18px;
+    box-shadow: 3px 4px 0 rgba(42, 32, 24, 0.15);
+    transition: transform 0.2s;
+  }
+  .index-card:hover { transform: rotate(-1deg) translateY(-3px); }
+  .call { font-family: "Courier New", monospace; font-size: 12px; color: var(--oxblood); }
+  .index-card h3 { margin: 6px 0 2px; font-size: 1.2rem; font-style: italic; font-weight: normal; line-height: 1.3; }
+  .index-card p { margin: 0 0 14px; font-size: 14px; }
+  .stamp {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 12px; letter-spacing: 2px; font-weight: bold;
+    padding: 3px 10px;
+    border: 2px solid;
+    transform: rotate(-4deg);
+  }
+  .in  { color: var(--forest);  border-color: var(--forest); }
+  .out { color: var(--oxblood); border-color: var(--oxblood); }
+
+  /* ---------- Contact ---------- */
+  .ledger { width: 100%; max-width: 520px; border-collapse: collapse; margin: 14px 0 20px; }
+  .ledger td { padding: 9px 4px; border-bottom: 1px dotted var(--ink); }
+  .ledger td:last-child { text-align: right; font-style: italic; }
+  .contact-line { font-size: 1.05rem; }
+  .contact-line b { color: var(--oxblood); font-weight: normal; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; }
+
+  footer { text-align: center; padding: 26px 20px 40px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #6b5d48; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="est">Est. 2026 &middot; Reading Room &amp; Lending Desk</div>
+  <h1>Online Library Management</h1>
+  <div class="rule"></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#books">Catalogue</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<div class="sheet">
+
+  <section id="home">
+    <div class="label">No. 01</div>
+    <h2>Home</h2>
+    <p class="lead">Search the shelves, borrow a title and reserve the next one, <em>all without leaving your chair.</em></p>
+    <div class="shelf">
+      <span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span>
+      <span class="e"></span><span class="f"></span><span class="g"></span><span class="h"></span>
+      <span class="b"></span><span class="a"></span><span class="d"></span><span class="c"></span>
+    </div>
+    <div class="stats">
+      <div><strong>3</strong>Titles listed</div>
+      <div><strong>2</strong>On the shelf</div>
+      <div><strong>14 days</strong>Loan period</div>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="label">No. 02</div>
+    <h2>Available Books</h2>
+    <div class="cards">
+      <article class="index-card">
+        <div class="call">QA76.585 &middot; RAH</div>
+        <h3>Cloud Computing: Concepts and Practice</h3>
+        <p>A. Rahman</p>
+        <span class="stamp in">AVAILABLE</span>
+      </article>
+      <article class="index-card">
+        <div class="call">QA76.9 &middot; COR</div>
+        <h3>Introduction to Algorithms</h3>
+        <p>Cormen et al.</p>
+        <span class="stamp in">AVAILABLE</span>
+      </article>
+      <article class="index-card">
+        <div class="call">QA76.9 &middot; SIL</div>
+        <h3>Database System Concepts</h3>
+        <p>Silberschatz et al.</p>
+        <span class="stamp out">ON LOAN</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="label">No. 03</div>
+    <h2>Contact</h2>
+    <table class="ledger">
+      <tr><td>Monday to Friday</td><td>9:00 &ndash; 17:00</td></tr>
+      <tr><td>Saturday</td><td>10:00 &ndash; 14:00</td></tr>
+      <tr><td>Sunday</td><td>Closed</td></tr>
+    </table>
+    <p class="contact-line"><b>Librarian</b> &nbsp; library@university.example</p>
+  </section>
+
+</div>
+
+<footer>Online Library Management System</footer>
+
+</body>
+</html>
