@@ -1,0 +1,58 @@
+name: Library CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Check Required Files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify files and HTML structure
+        run: |
+          test -f index.html
+          test -f README.md
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "Required files present"
+
+  test:
+    name: Check Page Content
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test required sections
+        run: |
+          grep -qi "Online Library Management" index.html
+          grep -qi "Home" index.html
+          grep -qi "Available Books" index.html
+          grep -qi "Contact" index.html
+          echo "All sections found"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
